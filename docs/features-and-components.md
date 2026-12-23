@@ -247,7 +247,9 @@ FastAPI web app in `demo_app/`:
 | Benchmarks | test_benchmarks |
 | Monitoring | test_monitoring |
 | Tracing | test_tracing |
-| Integration | integration_check |
+| Interpreters | test_interpreters |
+
+Run `tests/integration_check.py` separately. It is excluded from the pytest count.
 
 ---
 

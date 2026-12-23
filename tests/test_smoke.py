@@ -25,9 +25,19 @@ class TestSmoke(unittest.TestCase):
         self.assertIn("markdown", plugins.list_reporters())
 
     def test_cli_parser(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        from community_ai_audit import __version__
         from community_ai_audit.cli.main import build_parser
 
         parser = build_parser()
+        output = StringIO()
+        with redirect_stdout(output), self.assertRaises(SystemExit) as exit_info:
+            parser.parse_args(["--version"])
+        self.assertEqual(exit_info.exception.code, 0)
+        self.assertEqual(output.getvalue().strip(), f"community-ai-audit {__version__}")
+
         args = parser.parse_args(["discover"])
         self.assertEqual(args.command, "discover")
 

@@ -12,6 +12,7 @@ import sys
 import time
 from typing import Any, List, Optional
 
+from community_ai_audit import __version__
 from community_ai_audit.cli import ui
 from community_ai_audit.core.rbac import PermissionError as RBACPermError
 
@@ -59,7 +60,7 @@ Environment:
   COMMUNITY_AI_AUDIT_LOG_LEVEL   One of: DEBUG, INFO, WARNING, ERROR.
 """,
     )
-    parser.add_argument("--version", action="version", version="community-ai-audit 0.1.0")
+    parser.add_argument("--version", action="version", version=f"community-ai-audit {__version__}")
     parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output (DEBUG)")
     parser.add_argument("--config", help="Path to YAML config file")
 
@@ -843,7 +844,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         return _cmd_mcp_scan(args)
 
     if args.command == "health":
-        print(json.dumps({"status": "ok", "version": "0.6.1"}))
+        print(json.dumps({"status": "ok", "version": __version__}))
         return 0
 
     return 0
