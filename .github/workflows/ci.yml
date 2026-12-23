@@ -42,7 +42,11 @@ jobs:
         run: bandit -r community_ai_audit/ -x tests,examples -ll || true
 
       - name: Dependency audit (pip-audit)
-        run: pip-audit --strict --progress-spinner=off || true
+        run: |
+          # Audit the exact installed third-party dependency set, including
+          # transitive dependencies. The local project isn't a PyPI release.
+          python -m pip list --format=freeze | grep -vi '^community-ai-audit==' > "$RUNNER_TEMP/audit-requirements.txt"
+          pip-audit --strict --no-deps --disable-pip --progress-spinner=off -r "$RUNNER_TEMP/audit-requirements.txt" || true
 
       - name: Run tests with coverage
         run: python -m pytest -q --cov=community_ai_audit --cov-report=xml --cov-report=term
