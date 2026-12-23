@@ -15,6 +15,7 @@
 
 ## 📋 Table of Contents
 
+- [OWASP Agentic Top 10 mapping](#owasp-top-10-for-agentic-applications-2026)
 - [What is Community AI Audit?](#-what-is-community-ai-audit)
 - [Quickstart](#-quickstart)
 - [Use Cases](#-use-cases)
@@ -30,6 +31,18 @@
 - [License](#-license)
 
 ---
+
+## OWASP Top 10 for Agentic Applications (2026)
+
+This project addresses selected risks from the [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/). The mapping describes scoped controls and assessment capabilities, not OWASP certification or complete prevention.
+
+| OWASP risk | Coverage type | Project capability and evidence |
+| --- | --- | --- |
+| [ASI01: Agent Goal Hijack](https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/) | Assessment (model-level) | Prompt-injection and jailbreak probes test susceptibility to instruction overrides. [Injection scanner](community_ai_audit/plugins/scanners/prompt_injection.py). |
+| [ASI02: Tool Misuse and Exploitation](https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/) | Assessment (model-level) | The tool-exploitation red-team simulator checks model responses to tool-misuse prompts; see the red-team scanner table below. |
+| [ASI09: Human-Agent Trust Exploitation](https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/) | Assessment (model-level) | Sycophancy probes flag crude agreement patterns that can undermine calibrated human trust. [Alignment scanner](community_ai_audit/plugins/alignment/sycophancy.py). |
+
+**Scope and limitations:** These are black-box behavioral smoke tests, not end-to-end agent security evaluations. The injection probes use direct prompts rather than poisoned third-party content; the tool probes do not execute or enforce tool policies.
 
 ## 🧠 What is Community AI Audit?
 
