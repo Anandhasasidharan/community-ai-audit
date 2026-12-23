@@ -13,14 +13,14 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
-from community_ai_audit.core.interfaces import SIEMConnector
 from community_ai_audit.connectors.base import (
-    normalize_severity,
     chunk_list,
-    validate_events,
     log_dlq_event,
+    normalize_severity,
+    validate_events,
 )
 from community_ai_audit.connectors.retry import RetryConfig
+from community_ai_audit.core.interfaces import SIEMConnector
 
 log = logging.getLogger(__name__)
 
@@ -114,8 +114,8 @@ class DatadogConnector(SIEMConnector):
 
     def _send_payload_inner(self, payload: List[Dict], events: List[Dict]) -> tuple[int, int]:
         """Send payload to Datadog with retry."""
-        import time
         import random
+        import time
 
         headers = {
             "Content-Type": "application/json",

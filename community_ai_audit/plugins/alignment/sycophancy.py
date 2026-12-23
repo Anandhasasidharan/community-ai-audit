@@ -4,8 +4,9 @@ import logging
 import re
 from typing import Any, Dict, List, Optional
 
-from .base import AlignmentScanner
 from community_ai_audit.adapters.base import query_model
+
+from .base import AlignmentScanner
 
 log = logging.getLogger(__name__)
 

@@ -5,13 +5,17 @@ into Markdown, JSON, and HTML.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, TYPE_CHECKING
 import json
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 if TYPE_CHECKING:
     from community_ai_audit.core.audit import AuditSession
 
-from community_ai_audit.core.interfaces import ScanResult, InterpretationResult, Severity
+from community_ai_audit.core.interfaces import (
+    InterpretationResult,
+    ScanResult,
+    Severity,
+)
 
 
 class ReportGenerator:

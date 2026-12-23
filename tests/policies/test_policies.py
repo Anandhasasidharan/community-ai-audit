@@ -1,14 +1,14 @@
 """Tests for policy plugins."""
 
-import unittest
 import tempfile
+import unittest
 from pathlib import Path
 
 from community_ai_audit.plugins.policies import (
     PolicyPlugin,
     discover_policies,
-    list_policies,
     get_policy,
+    list_policies,
     load_yaml_policy,
     run_policies,
 )

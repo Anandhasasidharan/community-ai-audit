@@ -3,13 +3,13 @@
 import unittest
 from datetime import datetime, timezone
 
-from community_ai_audit.reporting.generator import ReportGenerator
 from community_ai_audit.core.interfaces import (
-    ScanResult,
-    InterpretationResult,
     Finding,
+    InterpretationResult,
+    ScanResult,
     Severity,
 )
+from community_ai_audit.reporting.generator import ReportGenerator
 
 
 class _FakeSession:
@@ -299,7 +299,7 @@ class TestHTMLReporter(unittest.TestCase):
         self.assertIn("test", result)
 
     def test_render_with_findings(self):
-        from community_ai_audit.core.interfaces import ScanResult, Finding, Severity
+        from community_ai_audit.core.interfaces import Finding, ScanResult, Severity
 
         finding = Finding(
             title="XSS Vuln", description="desc", severity=Severity.HIGH, confidence=0.8
@@ -348,7 +348,7 @@ class TestReportGeneratorHTML(unittest.TestCase):
         self.generator = ReportGenerator()
 
     def test_render_session_html(self):
-        from community_ai_audit.core.interfaces import ScanResult, Finding, Severity
+        from community_ai_audit.core.interfaces import Finding, ScanResult, Severity
 
         finding = Finding(title="Test", description="d", severity=Severity.MEDIUM, confidence=0.5)
         scan = ScanResult(scanner_name="s1", scanner_version="1.0", findings=[finding])

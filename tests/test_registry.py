@@ -1,9 +1,13 @@
 """Unit tests for Registry discovery, registration, and lookup."""
 
 import unittest
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 
-from community_ai_audit.core.registry import Registry, AdapterRegistry, ConnectorRegistry
+from community_ai_audit.core.registry import (
+    AdapterRegistry,
+    ConnectorRegistry,
+    Registry,
+)
 
 
 class FakePlugin:

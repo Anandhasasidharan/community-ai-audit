@@ -3,10 +3,10 @@ AWS Bedrock adapter — works with models hosted on AWS Bedrock
 (Claude, Llama, Mistral, Titan, Cohere, etc.).
 """
 
-from typing import Any, Dict, Optional
 import logging
+from typing import Any, Dict, Optional
 
-from community_ai_audit.core.interfaces import TextModelAdapter, ModelType
+from community_ai_audit.core.interfaces import ModelType, TextModelAdapter
 
 log = logging.getLogger(__name__)
 

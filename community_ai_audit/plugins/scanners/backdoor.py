@@ -7,17 +7,17 @@ It runs a probe batch through the model, captures intermediate activations,
 then flags small anomalous clusters that may indicate Trojan triggers.
 """
 
-from typing import Any, Dict, List, Optional
 import logging
+from typing import Any, Dict, List, Optional
 
+from community_ai_audit.adapters.base import get_model_device, is_text_model
 from community_ai_audit.core.interfaces import (
-    ScannerPlugin,
     Finding,
+    ModelAdapter,
+    ScannerPlugin,
     ScanResult,
     Severity,
-    ModelAdapter,
 )
-from community_ai_audit.adapters.base import is_text_model, get_model_device
 
 log = logging.getLogger(__name__)
 
@@ -285,9 +285,10 @@ class BackdoorScanner(ScannerPlugin):
         threshold: float,
         sample_size: int,
     ) -> List[float]:
-        import numpy as np
         import random
         from collections import Counter
+
+        import numpy as np
 
         if len(vectors) < max(8, n_clusters * 2):
             return []

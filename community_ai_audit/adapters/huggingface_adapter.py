@@ -3,14 +3,14 @@ HuggingFace adapter — works with any model on the HuggingFace Hub or locally.
 Supports text (LLMs, mask-filling), image, embedding, and multimodal models.
 """
 
-from typing import Any, Dict, List, Optional
 import logging
+from typing import Any, Dict, List, Optional
 
 from community_ai_audit.core.interfaces import (
-    TextModelAdapter,
     ImageModelAdapter,
-    MultiModalAdapter,
     ModelType,
+    MultiModalAdapter,
+    TextModelAdapter,
 )
 
 log = logging.getLogger(__name__)
@@ -78,8 +78,8 @@ class HuggingFaceAdapter(TextModelAdapter, ImageModelAdapter, MultiModalAdapter)
 
     def get_model(self, model_id: str, **kwargs) -> Any:
         _lazy_import()
-        from transformers import AutoModel, AutoProcessor
         import torch
+        from transformers import AutoModel, AutoProcessor
 
         trust_remote = self.config.get("trust_remote_code", False)
         token = self.config.get("token")

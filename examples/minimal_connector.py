@@ -6,11 +6,11 @@ Run:
     python examples/minimal_connector.py
 """
 
-from typing import Any, Dict, List, Optional
 import logging
+from typing import Any, Dict, List, Optional
 
-from community_ai_audit.core.interfaces import SIEMConnector
 from community_ai_audit.connectors.base import normalize_severity, now_iso
+from community_ai_audit.core.interfaces import SIEMConnector
 
 log = logging.getLogger(__name__)
 

@@ -1,4 +1,4 @@
-from .server import DashboardServer, DashboardConfig
+from .server import DashboardConfig, DashboardServer
 
 __all__ = [
     "DashboardServer",

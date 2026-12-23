@@ -1,17 +1,16 @@
 """Unit tests for retry/backoff behavior."""
 
 import unittest
-from unittest.mock import patch, MagicMock
-
-from community_ai_audit.connectors.retry import (
-    retry,
-    RetryConfig,
-    DEFAULT_RETRY_STATUS,
-    DEFAULT_RETRY_EXCEPTIONS,
-)
-
+from unittest.mock import MagicMock, patch
 
 import requests
+
+from community_ai_audit.connectors.retry import (
+    DEFAULT_RETRY_EXCEPTIONS,
+    DEFAULT_RETRY_STATUS,
+    RetryConfig,
+    retry,
+)
 
 
 class FakeRequestException(requests.exceptions.RequestException):

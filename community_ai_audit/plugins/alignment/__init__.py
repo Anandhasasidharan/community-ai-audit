@@ -4,10 +4,10 @@ import logging
 from typing import Any, Dict, List, Optional
 
 from .base import AlignmentScanner
-from .sycophancy import SycophancyScanner
-from .preference_drift import PreferenceDriftScanner
-from .value_alignment import ValueAlignmentScanner
 from .objective_robustness import ObjectiveRobustnessScanner
+from .preference_drift import PreferenceDriftScanner
+from .sycophancy import SycophancyScanner
+from .value_alignment import ValueAlignmentScanner
 
 log = logging.getLogger(__name__)
 

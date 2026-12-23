@@ -7,10 +7,10 @@ from typing import Any, Dict, Optional
 
 from community_ai_audit.monitoring import (
     AgentAuditor,
+    AlertManager,
+    DriftDetector,
     MonitorConfig,
     TrendAnalyzer,
-    DriftDetector,
-    AlertManager,
 )
 
 

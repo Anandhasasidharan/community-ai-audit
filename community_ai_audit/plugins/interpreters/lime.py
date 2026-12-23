@@ -8,14 +8,14 @@ No gradients needed — fully black-box compatible.
 """
 
 import logging
-from typing import Any, Dict, Optional, List
+from typing import Any, Dict, List, Optional
 
+from community_ai_audit.adapters.base import is_text_model, safe_import
 from community_ai_audit.core.interfaces import (
-    InterpreterPlugin,
     InterpretationResult,
+    InterpreterPlugin,
     ModelAdapter,
 )
-from community_ai_audit.adapters.base import safe_import, is_text_model
 
 log = logging.getLogger(__name__)
 
@@ -108,8 +108,8 @@ class LIMEInterpreter(InterpreterPlugin):
     def _explain_text(
         self, model: Any, adapter: ModelAdapter, text_input: str, target: Optional[Any]
     ) -> InterpretationResult:
-        from lime import lime_text
         import numpy as np
+        from lime import lime_text
 
         class _Predictor:
             def __init__(self, _model, _adapter, _target):

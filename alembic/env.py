@@ -1,6 +1,8 @@
 """Alembic environment."""
 from logging.config import fileConfig
+
 from sqlalchemy import engine_from_config, pool
+
 from alembic import context
 from community_ai_audit.api.database import Base
 

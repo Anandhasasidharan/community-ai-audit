@@ -1,10 +1,11 @@
 """Tests for the evaluation engine."""
 
 import unittest
+
 from community_ai_audit.core.evaluation import EvaluationEngine
 from community_ai_audit.core.evaluation.models import (
-    EvaluationResult,
     BenchmarkResult,
+    EvaluationResult,
     RegressionReport,
 )
 

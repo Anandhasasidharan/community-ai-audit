@@ -264,8 +264,8 @@ class TestAdversarialScanner(unittest.TestCase):
         self.assertFalse(self.scanner._supports_gradients(remote_adapter, model))
 
     def test_severity_from_success(self):
-        from community_ai_audit.core.interfaces import Severity
         from community_ai_audit.adapters.base import severity_from_threshold
+        from community_ai_audit.core.interfaces import Severity
 
         self.assertEqual(
             severity_from_threshold(

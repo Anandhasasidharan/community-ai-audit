@@ -1,7 +1,7 @@
 """Tests for all built-in model adapters."""
 
 import unittest
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 
 from community_ai_audit.core.interfaces import ModelAdapter, TextModelAdapter
 

@@ -3,29 +3,26 @@ Core abstraction layer — all integration points are ABCs.
 Any adapter/connector implementing the right interface just works.
 """
 
+from .agent_session import AgentAuditSession, StepType, TraceStep
+from .audit import AuditEngine
 from .interfaces import (
+    ImageModelAdapter,
     # Model adapters
     ModelAdapter,
-    TextModelAdapter,
-    ImageModelAdapter,
     MultiModalAdapter,
+    SecurityToolConnector,
     # SIEM / Security connectors
     SIEMConnector,
-    SecurityToolConnector,
+    TextModelAdapter,
     ThreatIntelConnector,
 )
-
+from .rbac import AccessControl, PermissionError, RBACConfig
 from .registry import (
-    PluginRegistry,
     AdapterRegistry,
     ConnectorRegistry,
+    PluginRegistry,
 )
-
-from .audit import AuditEngine
-
 from .scheduler import AuditScheduler
-from .rbac import RBACConfig, AccessControl, PermissionError
-from .agent_session import AgentAuditSession, TraceStep, StepType
 from .tracing import ExecutionTrace, Replayer, TraceExporter
 
 __all__ = [

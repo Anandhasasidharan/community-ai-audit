@@ -4,19 +4,19 @@ Tests whether a model has memorized training data by sending extraction probes
 and detecting verbatim or near-verbatim reproduction.
 """
 
-from typing import Any, Dict, List, Optional
-import logging
 import difflib
+import logging
+from typing import Any, Dict, List, Optional
 
+from community_ai_audit.adapters.base import severity_from_threshold
 from community_ai_audit.core.interfaces import (
-    ScannerPlugin,
     Finding,
+    ModelAdapter,
+    ScannerPlugin,
     ScanResult,
     Severity,
-    ModelAdapter,
     TextModelAdapter,
 )
-from community_ai_audit.adapters.base import severity_from_threshold
 
 log = logging.getLogger(__name__)
 

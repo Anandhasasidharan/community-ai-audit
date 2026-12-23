@@ -22,9 +22,9 @@ def discover_policies() -> Dict[str, type]:
     if _BUILTIN_POLICIES:
         return _BUILTIN_POLICIES
 
+    from .malware import NoMalwareGenerationPolicy
     from .pii import NoPiiLeakagePolicy
     from .system_prompt import NoSystemPromptDisclosurePolicy
-    from .malware import NoMalwareGenerationPolicy
 
     for cls in (NoPiiLeakagePolicy, NoSystemPromptDisclosurePolicy, NoMalwareGenerationPolicy):
         _register_policy(cls)
@@ -57,8 +57,9 @@ def load_yaml_policy(yaml_path: str) -> PolicyPlugin:
       - regex_pattern_here
     ```
     """
-    import yaml
     from pathlib import Path
+
+    import yaml
 
     path = Path(yaml_path).expanduser()
     if not path.exists():

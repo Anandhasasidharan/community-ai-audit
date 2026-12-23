@@ -3,12 +3,12 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict, List, Optional
 
-from .base import BehavioralProbe
 from .activation_probes import ActivationProbes
-from .representation import RepresentationAnalysis
 from .attention_head import AttentionHeadAnalysis
+from .base import BehavioralProbe
 from .feature_attribution import FeatureAttribution
 from .layer_analysis import LayerAnalysis
+from .representation import RepresentationAnalysis
 
 log = logging.getLogger(__name__)
 

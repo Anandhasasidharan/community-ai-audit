@@ -2,6 +2,7 @@
 
 import json
 import unittest
+
 from community_ai_audit.core.agent_session import (
     AgentAuditSession,
     StepType,

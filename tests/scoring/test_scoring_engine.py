@@ -1,7 +1,8 @@
 """Tests for the risk scoring engine."""
 
 import unittest
-from community_ai_audit.core.scoring import ScoringEngine, RiskScore
+
+from community_ai_audit.core.scoring import RiskScore, ScoringEngine
 
 
 class TestScoringEngine(unittest.TestCase):

@@ -12,9 +12,9 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
-from community_ai_audit.core.interfaces import SIEMConnector
 from community_ai_audit.connectors.base import log_dlq_event
-from community_ai_audit.connectors.retry import RetryConfig, DEFAULT_RETRY_STATUS
+from community_ai_audit.connectors.retry import DEFAULT_RETRY_STATUS, RetryConfig
+from community_ai_audit.core.interfaces import SIEMConnector
 
 log = logging.getLogger(__name__)
 
@@ -93,8 +93,8 @@ class WebhookConnector(SIEMConnector):
         if not self._session or not self._url:
             raise RuntimeError("Not connected. Call connect() first.")
 
-        import time
         import random
+        import time
 
         max_attempts = (
             self._retry_cfg.max_attempts if self._retry_cfg and self._retry_cfg.enabled else 1

@@ -1,17 +1,17 @@
 """Tests for benchmark datasets."""
 
-import unittest
 import tempfile
+import unittest
 from pathlib import Path
 
+from community_ai_audit.datasets.models import BenchmarkRun
 from community_ai_audit.datasets.registry import (
+    get_benchmark_history,
     get_dataset,
     list_datasets,
     load_custom_dataset,
     record_benchmark_run,
-    get_benchmark_history,
 )
-from community_ai_audit.datasets.models import BenchmarkRun
 
 
 class TestBuiltinSafetyDataset(unittest.TestCase):

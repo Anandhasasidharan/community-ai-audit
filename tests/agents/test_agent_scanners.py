@@ -1,15 +1,16 @@
 """Tests for agent audit scanners."""
 
 import unittest
+
 from community_ai_audit.core.agent_session import AgentAuditSession
 from community_ai_audit.plugins.agents import (
-    ToolAbuseScanner,
-    MemoryPoisoningScanner,
     GoalDriftScanner,
+    MemoryPoisoningScanner,
     PermissionEscalationScanner,
+    ToolAbuseScanner,
     UnsafeActionScanner,
-    list_agent_scanners,
     get_agent_scanner,
+    list_agent_scanners,
     run_agent_scanners,
 )
 

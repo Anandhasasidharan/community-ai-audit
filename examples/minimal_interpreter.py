@@ -7,10 +7,10 @@ Run:
     python examples/minimal_interpreter.py
 """
 
-from typing import Any, Dict, Optional
 import random
+from typing import Any, Dict, Optional
 
-from community_ai_audit.core.interfaces import InterpreterPlugin, InterpretationResult
+from community_ai_audit.core.interfaces import InterpretationResult, InterpreterPlugin
 
 
 class MinimalInterpreter(InterpreterPlugin):

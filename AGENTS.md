@@ -7,7 +7,7 @@
 
 ## Development Commands (verify each before commit)
 ```bash
-pip install -e ".[dev]"        # install dev extras
+pip install -c requirements-ci.txt -e ".[dev,api,cli,scheduler]" pip-audit # CI tools and TestClient deps
 pytest -x -q                   # 592 tests, ~35s
 ruff check .                   # lint — 0 errors expected
 black --check community_ai_audit/ tests/ examples/   # line-length=100

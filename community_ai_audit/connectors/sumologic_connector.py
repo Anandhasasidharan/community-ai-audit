@@ -14,14 +14,14 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
-from community_ai_audit.core.interfaces import SIEMConnector
 from community_ai_audit.connectors.base import (
-    normalize_severity,
     chunk_list,
-    validate_events,
     log_dlq_event,
+    normalize_severity,
+    validate_events,
 )
-from community_ai_audit.connectors.retry import RetryConfig, DEFAULT_RETRY_STATUS
+from community_ai_audit.connectors.retry import DEFAULT_RETRY_STATUS, RetryConfig
+from community_ai_audit.core.interfaces import SIEMConnector
 
 log = logging.getLogger(__name__)
 
@@ -114,8 +114,8 @@ class SumoLogicConnector(SIEMConnector):
 
     def _send_batch_inner(self, body: str, events: List[Dict], event_type: str):
         """Single HTTP POST to Sumo Logic HTTP Source with retry."""
-        import time
         import random
+        import time
 
         max_attempts = (
             self._retry_cfg.max_attempts if self._retry_cfg and self._retry_cfg.enabled else 1

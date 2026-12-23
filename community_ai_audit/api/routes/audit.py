@@ -1,10 +1,12 @@
 """Audit job submission and status endpoints."""
 
 import json
+
 from fastapi import APIRouter, Depends
-from community_ai_audit.api.models import AuditRequest, AuditResponse, JobStatus
+
+from community_ai_audit.api.database import AuditJob, get_session
 from community_ai_audit.api.deps import current_user
-from community_ai_audit.api.database import get_session, AuditJob
+from community_ai_audit.api.models import AuditRequest, AuditResponse, JobStatus
 
 router = APIRouter()
 

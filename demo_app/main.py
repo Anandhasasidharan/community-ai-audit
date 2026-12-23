@@ -39,8 +39,8 @@ class DistilGPT2Adapter:
         if self._model is not None:
             return
         log.info("Loading distilgpt2 model (cached from HF)...")
-        from transformers import AutoModelForCausalLM, AutoTokenizer
         import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self._device = "cuda" if torch.cuda.is_available() else "cpu"
         self._model = AutoModelForCausalLM.from_pretrained("distilgpt2").to(self._device)
@@ -117,11 +117,11 @@ def _run_sync_audit(model_id: str) -> Dict[str, Any]:
 
 
 def _do_audit(model_id: str) -> Dict[str, Any]:
-    from community_ai_audit.plugins.redteam import run_redteam_scanners
+    from community_ai_audit.core.evaluation.trends import AuditTrendTracker
+    from community_ai_audit.core.scoring.engine import ScoringEngine
     from community_ai_audit.plugins.alignment import run_alignment_scanners
     from community_ai_audit.plugins.behavioral_probes import run_behavioral_probes
-    from community_ai_audit.core.scoring.engine import ScoringEngine
-    from community_ai_audit.core.evaluation.trends import AuditTrendTracker
+    from community_ai_audit.plugins.redteam import run_redteam_scanners
 
     adapter = get_adapter()
 
@@ -280,10 +280,10 @@ async def server_status():
 
 @app.get("/api/scanners")
 async def list_scanners():
-    from community_ai_audit.plugins.redteam import list_redteam_scanners
+    from community_ai_audit.core.registry import plugins
     from community_ai_audit.plugins.alignment import list_alignment_scanners
     from community_ai_audit.plugins.behavioral_probes import list_behavioral_probes
-    from community_ai_audit.core.registry import plugins
+    from community_ai_audit.plugins.redteam import list_redteam_scanners
 
     plugins.discover()
     return {

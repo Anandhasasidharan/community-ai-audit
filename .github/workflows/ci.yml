@@ -26,8 +26,8 @@ jobs:
       - name: Install build dependencies
         run: python -m pip install --upgrade pip build
 
-      - name: Install dev dependencies
-        run: pip install ruff black mypy pytest pytest-cov bandit pip-audit
+      - name: Install package and test dependencies
+        run: python -m pip install -c requirements-ci.txt ".[dev,api,cli,scheduler]" pip-audit
 
       - name: Lint (ruff)
         run: ruff check .
@@ -36,18 +36,13 @@ jobs:
         run: black --check community_ai_audit/ tests/ examples/
 
       - name: Type check (mypy)
-        run: mypy --install-types --non-interactive community_ai_audit/ || true
+        run: mypy --python-version "${{ matrix.python-version }}" --install-types --non-interactive community_ai_audit/ || true
 
       - name: Security scan (bandit)
         run: bandit -r community_ai_audit/ -x tests,examples -ll || true
 
       - name: Dependency audit (pip-audit)
         run: pip-audit --strict --progress-spinner=off || true
-
-      - name: Install package
-        run: |
-          python -m pip install --upgrade pip
-          pip install .[dev]
 
       - name: Run tests with coverage
         run: python -m pytest -q --cov=community_ai_audit --cov-report=xml --cov-report=term

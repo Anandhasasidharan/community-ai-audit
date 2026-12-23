@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from .base import Dataset
-from .models import DatasetInfo, BenchmarkRun
+from .models import BenchmarkRun, DatasetInfo
 
 log = logging.getLogger(__name__)
 
@@ -101,6 +101,7 @@ def load_custom_dataset(path: str) -> Dataset:
     ```
     """
     import yaml
+
     from .base import Dataset
 
     p = Path(path).expanduser()

@@ -4,11 +4,12 @@ import json
 import os
 import tempfile
 import unittest
+
 from community_ai_audit.core.tracing import (
-    TraceStep,
     ExecutionTrace,
     Replayer,
     TraceExporter,
+    TraceStep,
 )
 
 

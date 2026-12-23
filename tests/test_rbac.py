@@ -1,8 +1,8 @@
 """Tests for the RBAC module."""
 
 import unittest
-from tempfile import TemporaryDirectory
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 class TestRBACConfig(unittest.TestCase):
@@ -42,7 +42,7 @@ class TestRBACConfig(unittest.TestCase):
 
 class TestAccessControl(unittest.TestCase):
     def setUp(self):
-        from community_ai_audit.core.rbac import RBACConfig, AccessControl
+        from community_ai_audit.core.rbac import AccessControl, RBACConfig
 
         self.tmpdir = TemporaryDirectory()
         self.config_path = str(Path(self.tmpdir.name) / "rbac.yaml")

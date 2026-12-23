@@ -13,7 +13,11 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-from community_ai_audit.core.interfaces import ReporterPlugin, ScanResult, InterpretationResult
+from community_ai_audit.core.interfaces import (
+    InterpretationResult,
+    ReporterPlugin,
+    ScanResult,
+)
 
 _severity_colors = {
     "critical": "#dc2626",

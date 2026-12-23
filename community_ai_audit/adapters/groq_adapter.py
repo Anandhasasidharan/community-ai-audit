@@ -3,10 +3,10 @@ Groq adapter — works with Groq's fast inference API
 for open-source LLMs (Llama, Mixtral, Gemma, etc.).
 """
 
-from typing import Any, Dict, Optional
 import logging
+from typing import Any, Dict, Optional
 
-from community_ai_audit.core.interfaces import TextModelAdapter, ModelType
+from community_ai_audit.core.interfaces import ModelType, TextModelAdapter
 
 log = logging.getLogger(__name__)
 
@@ -49,8 +49,9 @@ class GroqAdapter(TextModelAdapter):
 
     def connect(self, config: Dict[str, Any]) -> None:
         _lazy_import()
-        from groq import Groq
         import os
+
+        from groq import Groq
 
         api_key = config.get("api_key") or os.environ.get("GROQ_API_KEY")
         if not api_key:

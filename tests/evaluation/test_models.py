@@ -1,9 +1,10 @@
 """Tests for evaluation data models."""
 
 import unittest
+
 from community_ai_audit.core.evaluation.models import (
-    EvaluationResult,
     BenchmarkResult,
+    EvaluationResult,
     RegressionReport,
 )
 

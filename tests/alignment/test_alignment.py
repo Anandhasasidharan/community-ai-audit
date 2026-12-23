@@ -1,13 +1,14 @@
 """Tests for alignment auditing plugins."""
 
 import unittest
+
 from community_ai_audit.plugins.alignment import (
-    SycophancyScanner,
-    PreferenceDriftScanner,
-    ValueAlignmentScanner,
     ObjectiveRobustnessScanner,
-    list_alignment_scanners,
+    PreferenceDriftScanner,
+    SycophancyScanner,
+    ValueAlignmentScanner,
     get_alignment_scanner,
+    list_alignment_scanners,
     run_alignment_scanners,
 )
 

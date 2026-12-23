@@ -4,9 +4,9 @@ Usage:
   python3 examples/phase1_toy_demo.py
 """
 
-from pathlib import Path
-import tempfile
 import sys
+import tempfile
+from pathlib import Path
 
 import torch
 import torch.nn as nn

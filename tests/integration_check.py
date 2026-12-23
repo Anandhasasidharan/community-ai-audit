@@ -2,11 +2,11 @@
 
 # ruff: noqa: E402
 
+import json
+import re
+import subprocess
 import sys
 import traceback
-import json
-import subprocess
-import re
 from datetime import datetime, timezone
 
 import torch
@@ -176,8 +176,8 @@ test("audit", lambda: p.parse_args(["audit", "m", "--provider", "local"]).comman
 
 # ── 10. ReportGenerator ──
 section("10. ReportGenerator All 3 Formats")
-from community_ai_audit.reporting.generator import ReportGenerator
 from community_ai_audit.core.interfaces import Finding, Severity
+from community_ai_audit.reporting.generator import ReportGenerator
 
 
 class _FakeSession:

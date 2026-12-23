@@ -2,12 +2,12 @@ import json
 import os
 import tempfile
 import unittest
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 
 from community_ai_audit.core.evaluation.trends import (
     AuditTrendTracker,
-    TrendSnapshot,
     TrendResult,
+    TrendSnapshot,
 )
 
 

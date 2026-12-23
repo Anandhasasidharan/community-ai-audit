@@ -38,11 +38,11 @@ from typing import Any, Dict, List, Optional
 import yaml
 
 from community_ai_audit.core.interfaces import (
-    ScannerPlugin,
     Finding,
+    ModelAdapter,
+    ScannerPlugin,
     ScanResult,
     Severity,
-    ModelAdapter,
 )
 
 log = logging.getLogger(__name__)

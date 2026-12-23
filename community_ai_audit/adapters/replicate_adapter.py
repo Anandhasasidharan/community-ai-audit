@@ -3,10 +3,10 @@ Replicate adapter — runs models on Replicate's cloud platform
 via the Replicate Python API.
 """
 
-from typing import Any, Dict, Optional
 import logging
+from typing import Any, Dict, Optional
 
-from community_ai_audit.core.interfaces import TextModelAdapter, ModelType
+from community_ai_audit.core.interfaces import ModelType, TextModelAdapter
 
 log = logging.getLogger(__name__)
 

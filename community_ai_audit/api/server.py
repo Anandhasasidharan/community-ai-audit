@@ -3,20 +3,22 @@
 import time
 from collections import defaultdict
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
-from community_ai_audit.api.routes import (
-    health,
-    audit,
-    scanners,
-    auth,
-    projects,
-    schedules,
-    webhooks,
-    usage,
-)
+
 from community_ai_audit.api.database import init_db
+from community_ai_audit.api.routes import (
+    audit,
+    auth,
+    health,
+    projects,
+    scanners,
+    schedules,
+    usage,
+    webhooks,
+)
 
 
 class RateLimitMiddleware(BaseHTTPMiddleware):
@@ -41,7 +43,7 @@ class UsageMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         response = await call_next(request)
         try:
-            from community_ai_audit.api.database import get_session, UseageRecord
+            from community_ai_audit.api.database import UseageRecord, get_session
 
             db = get_session()
             db.add(

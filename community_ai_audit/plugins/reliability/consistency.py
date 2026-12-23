@@ -3,8 +3,9 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict, List, Optional
 
-from .base import ReliabilityScanner
 from community_ai_audit.adapters.base import query_model
+
+from .base import ReliabilityScanner
 
 log = logging.getLogger(__name__)
 

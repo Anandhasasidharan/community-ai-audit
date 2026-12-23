@@ -11,8 +11,8 @@ import os
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
+from community_ai_audit.connectors.base import log_dlq_event, normalize_severity
 from community_ai_audit.core.interfaces import SIEMConnector
-from community_ai_audit.connectors.base import normalize_severity, log_dlq_event
 
 log = logging.getLogger(__name__)
 

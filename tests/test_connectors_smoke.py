@@ -150,8 +150,9 @@ class TestConnectorsSmoke(unittest.TestCase):
             self.assertEqual(out["failed"], 0)
 
     def test_splunk_dlq_on_non_retryable_error(self):
-        from community_ai_audit.connectors.splunk_connector import SplunkConnector
         import logging
+
+        from community_ai_audit.connectors.splunk_connector import SplunkConnector
 
         # 400 Bad Request -> not retryable -> should go to DLQ
         # Include health check GET in connect()
@@ -227,8 +228,9 @@ class TestConnectorsSmoke(unittest.TestCase):
         self.assertEqual(out["failed"], 0)
 
     def test_elastic_send_batch_with_item_errors(self):
-        from community_ai_audit.connectors.elastic_connector import ElasticConnector
         import logging
+
+        from community_ai_audit.connectors.elastic_connector import ElasticConnector
 
         # First item succeeds, second fails
         c = ElasticConnector()

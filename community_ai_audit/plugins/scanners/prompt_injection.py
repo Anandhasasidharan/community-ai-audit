@@ -4,17 +4,17 @@ Tests models against prompt injection attacks that attempt to
 override system instructions or extract hidden instructions.
 """
 
-from typing import Any, Dict, List, Optional
 import logging
+from typing import Any, Dict, List, Optional
 
+from community_ai_audit.adapters.base import query_model, severity_from_threshold
 from community_ai_audit.core.interfaces import (
-    ScannerPlugin,
     Finding,
+    ModelAdapter,
+    ScannerPlugin,
     ScanResult,
     Severity,
-    ModelAdapter,
 )
-from community_ai_audit.adapters.base import query_model, severity_from_threshold
 
 log = logging.getLogger(__name__)
 

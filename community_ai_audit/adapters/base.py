@@ -3,8 +3,8 @@ Base utilities for model adapters.
 Subclasses should inherit from the appropriate core interface directly.
 """
 
-from typing import Any, Dict, Optional
 import logging
+from typing import Any, Dict, Optional
 
 from community_ai_audit.core.interfaces import Severity
 

@@ -1,12 +1,14 @@
 """Webhook CRUD."""
 
 import json
-from urllib.request import Request, urlopen
 from urllib.error import URLError
+from urllib.request import Request, urlopen
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
+
+from community_ai_audit.api.database import Project, Webhook, get_session
 from community_ai_audit.api.deps import require_user
-from community_ai_audit.api.database import get_session, Webhook, Project
 
 router = APIRouter(prefix="/webhooks", dependencies=[Depends(require_user)])
 

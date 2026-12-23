@@ -9,8 +9,7 @@ from __future__ import annotations
 
 import json
 import logging
-from concurrent.futures import TimeoutError
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, TimeoutError
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple

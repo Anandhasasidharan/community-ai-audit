@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional
 from community_ai_audit.core.audit import AuditEngine
 from community_ai_audit.core.scoring.engine import ScoringEngine
 
-from .models import EvaluationResult, BenchmarkResult, RegressionReport
+from .models import BenchmarkResult, EvaluationResult, RegressionReport
 
 log = logging.getLogger(__name__)
 

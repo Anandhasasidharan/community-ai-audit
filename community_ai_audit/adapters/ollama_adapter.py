@@ -3,10 +3,10 @@ Ollama adapter — works with local models served by Ollama
 (https://ollama.com). Supports any model available in your Ollama library.
 """
 
-from typing import Any, Dict, Optional
 import logging
+from typing import Any, Dict, Optional
 
-from community_ai_audit.core.interfaces import TextModelAdapter, ModelType
+from community_ai_audit.core.interfaces import ModelType, TextModelAdapter
 
 log = logging.getLogger(__name__)
 

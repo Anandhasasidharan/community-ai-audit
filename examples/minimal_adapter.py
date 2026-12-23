@@ -7,9 +7,10 @@ Run:
     python examples/minimal_adapter.py
 """
 
-from typing import Any, Dict
 import os
-from community_ai_audit.core.interfaces import TextModelAdapter, ModelType
+from typing import Any, Dict
+
+from community_ai_audit.core.interfaces import ModelType, TextModelAdapter
 
 
 class DummyHTTPAdapter(TextModelAdapter):

@@ -1,9 +1,11 @@
 """ARQ worker process — runs audit tasks + periodic schedule check."""
 
 import os
+
 from arq import create_pool
 from arq.worker import Worker as ArqWorker
-from community_ai_audit.core.tasks import run_audit_task, check_schedules
+
+from community_ai_audit.core.tasks import check_schedules, run_audit_task
 
 REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379")
 

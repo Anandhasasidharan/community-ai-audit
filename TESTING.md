@@ -19,7 +19,7 @@ tests/
 
 ```bash
 # Install dependencies
-pip install -e ".[dev]"
+pip install -c requirements-ci.txt -e ".[dev,api,cli,scheduler]" pip-audit
 
 # Run all tests
 pytest
@@ -88,7 +88,7 @@ def test_audit_flow(mock_load):
 
 ## CI Pipeline
 
-Tests run on every push and PR for Python 3.10–3.12:
+Tests run on every push and PR for Python 3.10–3.12. The CI dependency constraints pin tooling versions, and the API, CLI and scheduler extras are installed before scanning and testing. Optional model-runtime tests require their corresponding extras.
 
 ```yaml
 # From .github/workflows/ci.yml

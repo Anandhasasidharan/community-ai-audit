@@ -1,14 +1,15 @@
 """Tests for black-box behavioral heuristic probes."""
 
 import unittest
+
 from community_ai_audit.plugins.behavioral_probes import (
     ActivationProbes,
-    RepresentationAnalysis,
     AttentionHeadAnalysis,
     FeatureAttribution,
     LayerAnalysis,
-    list_behavioral_probes,
+    RepresentationAnalysis,
     get_behavioral_probe,
+    list_behavioral_probes,
     run_behavioral_probes,
 )
 

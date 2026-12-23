@@ -3,8 +3,8 @@ import tempfile
 import unittest
 
 from community_ai_audit.plugins.redteam.persistence import (
-    RedTeamPersistence,
     DRIFT_THRESHOLD,
+    RedTeamPersistence,
 )
 
 

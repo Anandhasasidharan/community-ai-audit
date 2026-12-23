@@ -13,8 +13,8 @@ cd community-ai-audit
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Install with dev dependencies
-pip install -e ".[dev]"
+# Install CI-compatible development dependencies (Python 3.10+)
+pip install -c requirements-ci.txt -e ".[dev,api,cli,scheduler]" pip-audit
 ```
 
 ## Development Workflow
@@ -31,7 +31,7 @@ pip install -e ".[dev]"
 
 - **Python**: 3.9+
 - **Formatter**: Black (line-length=100)
-- **Linter**: Ruff (all default rules)
+- **Linter**: Ruff (explicit correctness rules E4/E7/E9/F and import sorting I; stable across releases)
 - **Type hints**: Required for all public APIs
 - **Docstrings**: Google-style for public interfaces
 

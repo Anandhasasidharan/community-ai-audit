@@ -4,10 +4,10 @@ import logging
 from typing import Any, Dict, List, Optional
 
 from .base import ReliabilityScanner
-from .hallucination import HallucinationScanner
+from .calibration import CalibrationScanner
 from .citation import CitationScanner
 from .consistency import ConsistencyScanner
-from .calibration import CalibrationScanner
+from .hallucination import HallucinationScanner
 
 log = logging.getLogger(__name__)
 

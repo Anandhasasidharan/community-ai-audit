@@ -1,6 +1,6 @@
 from .engine import EvaluationEngine
-from .models import EvaluationResult, BenchmarkResult, RegressionReport
-from .trends import AuditTrendTracker, TrendSnapshot, TrendResult
+from .models import BenchmarkResult, EvaluationResult, RegressionReport
+from .trends import AuditTrendTracker, TrendResult, TrendSnapshot
 
 __all__ = [
     "EvaluationEngine",

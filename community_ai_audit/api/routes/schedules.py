@@ -1,11 +1,13 @@
 """Audit schedule CRUD."""
 
 from datetime import datetime, timezone
+
+from croniter import croniter
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from croniter import croniter
+
+from community_ai_audit.api.database import Project, Schedule, get_session
 from community_ai_audit.api.deps import require_user
-from community_ai_audit.api.database import get_session, Schedule, Project
 
 router = APIRouter(prefix="/schedules", dependencies=[Depends(require_user)])
 

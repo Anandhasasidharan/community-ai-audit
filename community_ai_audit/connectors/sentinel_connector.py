@@ -17,14 +17,14 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
-from community_ai_audit.core.interfaces import SIEMConnector
 from community_ai_audit.connectors.base import (
-    normalize_severity,
     chunk_list,
-    validate_events,
     log_dlq_event,
+    normalize_severity,
+    validate_events,
 )
 from community_ai_audit.connectors.retry import RetryConfig
+from community_ai_audit.core.interfaces import SIEMConnector
 
 log = logging.getLogger(__name__)
 
@@ -110,8 +110,8 @@ class SentinelConnector(SIEMConnector):
 
     def _post_to_sentinel(self, batch: List[Dict], event_type: str) -> tuple[int, int]:
         """Post a batch to Sentinel with retry."""
-        import time
         import random
+        import time
 
         body = json.dumps([self._transform_event(ev, event_type) for ev in batch])
         method = "POST"

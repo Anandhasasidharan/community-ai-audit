@@ -1,9 +1,9 @@
 """System tests for CLI UI: argument parsing, ui module, and subprocess invocation."""
 
-import unittest
+import io
 import subprocess
 import sys
-import io
+import unittest
 from unittest import mock
 
 # ─────────────────────────────────────────────────────────────
@@ -97,6 +97,7 @@ class TestUIRichFallback(unittest.TestCase):
 
     def test_fallback_import(self):
         import importlib
+
         from community_ai_audit.cli import ui
 
         old_modules = {}
@@ -487,10 +488,10 @@ class TestCommandHandlers(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from community_ai_audit.cli.main import (
-            _cmd_discover,
-            _cmd_scan,
             _cmd_audit_score,
             _cmd_datasets,
+            _cmd_discover,
+            _cmd_scan,
             _cmd_schedule,
         )
 

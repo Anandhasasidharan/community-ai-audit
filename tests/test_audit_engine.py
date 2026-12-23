@@ -1,14 +1,14 @@
 """Unit tests for AuditEngine orchestration."""
 
 import unittest
-from unittest.mock import patch, MagicMock
 from datetime import datetime, timezone
+from unittest.mock import MagicMock, patch
 
 from community_ai_audit.core.audit import AuditEngine, AuditSession
 from community_ai_audit.core.interfaces import (
-    ScanResult,
-    InterpretationResult,
     Finding,
+    InterpretationResult,
+    ScanResult,
     Severity,
 )
 

@@ -3,10 +3,10 @@ OpenAI adapter — works with OpenAI models via the official API
 (ChatCompletions + Completions endpoints).
 """
 
-from typing import Any, Dict, Optional
 import logging
+from typing import Any, Dict, Optional
 
-from community_ai_audit.core.interfaces import TextModelAdapter, ModelType
+from community_ai_audit.core.interfaces import ModelType, TextModelAdapter
 
 log = logging.getLogger(__name__)
 
@@ -53,8 +53,9 @@ class OpenAIAdapter(TextModelAdapter):
 
     def connect(self, config: Dict[str, Any]) -> None:
         _lazy_import()
-        from openai import OpenAI
         import os
+
+        from openai import OpenAI
 
         api_key = config.get("api_key") or os.environ.get("OPENAI_API_KEY")
         if not api_key:

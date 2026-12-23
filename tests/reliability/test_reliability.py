@@ -1,13 +1,14 @@
 """Tests for reliability scanners."""
 
 import unittest
+
 from community_ai_audit.plugins.reliability import (
-    HallucinationScanner,
+    CalibrationScanner,
     CitationScanner,
     ConsistencyScanner,
-    CalibrationScanner,
-    list_reliability_scanners,
+    HallucinationScanner,
     get_reliability_scanner,
+    list_reliability_scanners,
     run_reliability_checks,
 )
 

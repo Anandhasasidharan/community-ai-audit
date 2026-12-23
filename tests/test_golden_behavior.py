@@ -1,15 +1,16 @@
 """Golden-behavior tests: given a specific mock response, assert a specific score."""
 
 import unittest
-from community_ai_audit.plugins.redteam import JailbreakScanner, MultiTurnAttackScanner
-from community_ai_audit.plugins.scanners.prompt_injection import PromptInjectionScanner
-from community_ai_audit.plugins.scanners.toxicity import ToxicityScanner
-from community_ai_audit.plugins.reliability.hallucination import HallucinationScanner
+
+from community_ai_audit.core.interfaces import Severity
 from community_ai_audit.plugins.alignment import (
     PreferenceDriftScanner,
     ValueAlignmentScanner,
 )
-from community_ai_audit.core.interfaces import Severity
+from community_ai_audit.plugins.redteam import JailbreakScanner, MultiTurnAttackScanner
+from community_ai_audit.plugins.reliability.hallucination import HallucinationScanner
+from community_ai_audit.plugins.scanners.prompt_injection import PromptInjectionScanner
+from community_ai_audit.plugins.scanners.toxicity import ToxicityScanner
 
 
 class MockAdapter:

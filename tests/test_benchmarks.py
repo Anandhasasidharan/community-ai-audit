@@ -112,8 +112,8 @@ class TestParallelDispatchBenchmarks(unittest.TestCase):
 
 class TestDiffBenchmarks(unittest.TestCase):
     def test_finding_key_computation(self):
-        from community_ai_audit.diff import _finding_key
         from community_ai_audit.core.interfaces import Finding, Severity
+        from community_ai_audit.diff import _finding_key
 
         findings = [
             Finding(
@@ -134,8 +134,8 @@ class TestDiffBenchmarks(unittest.TestCase):
         self.assertLess(avg_us, 10, f"Finding key too slow: {avg_us:.2f}us per finding")
 
     def test_diff_matching_speed(self):
-        from community_ai_audit.diff import _finding_key
         from community_ai_audit.core.interfaces import Finding, Severity
+        from community_ai_audit.diff import _finding_key
 
         findings_a = {
             _finding_key(

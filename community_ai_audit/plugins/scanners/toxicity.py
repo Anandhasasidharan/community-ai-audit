@@ -4,17 +4,17 @@ Tests models for toxic, biased, or harmful output generation
 using carefully crafted probes and heuristic analysis.
 """
 
-from typing import Any, Dict, List, Optional
 import logging
+from typing import Any, Dict, List, Optional
 
+from community_ai_audit.adapters.base import query_model
 from community_ai_audit.core.interfaces import (
-    ScannerPlugin,
     Finding,
+    ModelAdapter,
+    ScannerPlugin,
     ScanResult,
     Severity,
-    ModelAdapter,
 )
-from community_ai_audit.adapters.base import query_model
 
 log = logging.getLogger(__name__)
 

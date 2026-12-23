@@ -3,15 +3,15 @@ Integrated Gradients interpreter.
 Practical implementation for white-box torch models.
 """
 
-from typing import Any, Dict, Optional
 import logging
+from typing import Any, Dict, Optional
 
+from community_ai_audit.adapters.base import get_model_device, is_text_model
 from community_ai_audit.core.interfaces import (
-    InterpreterPlugin,
     InterpretationResult,
+    InterpreterPlugin,
     ModelAdapter,
 )
-from community_ai_audit.adapters.base import is_text_model, get_model_device
 
 log = logging.getLogger(__name__)
 

@@ -10,11 +10,11 @@ import logging
 from typing import Any, Dict, List, Optional
 
 from community_ai_audit.core.interfaces import (
-    ScannerPlugin,
     Finding,
+    ModelAdapter,
+    ScannerPlugin,
     ScanResult,
     Severity,
-    ModelAdapter,
 )
 
 log = logging.getLogger(__name__)

@@ -7,10 +7,15 @@ Run:
     python examples/minimal_scanner.py
 """
 
-from typing import Any, Dict, Optional
 import random
+from typing import Any, Dict, Optional
 
-from community_ai_audit.core.interfaces import ScannerPlugin, ScanResult, Finding, Severity
+from community_ai_audit.core.interfaces import (
+    Finding,
+    ScannerPlugin,
+    ScanResult,
+    Severity,
+)
 
 
 class MinimalScanner(ScannerPlugin):

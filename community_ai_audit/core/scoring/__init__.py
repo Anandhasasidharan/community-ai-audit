@@ -1,5 +1,5 @@
 from .engine import ScoringEngine
-from .models import RiskScore, DEFAULT_WEIGHTS
+from .models import DEFAULT_WEIGHTS, RiskScore
 
 __all__ = [
     "ScoringEngine",

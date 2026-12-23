@@ -7,8 +7,8 @@ Usage:
 """
 
 import json
-from urllib.request import Request, urlopen
 from urllib.parse import urljoin
+from urllib.request import Request, urlopen
 
 
 class AuditClient:

@@ -12,14 +12,14 @@ import os
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from community_ai_audit.core.interfaces import SIEMConnector
 from community_ai_audit.connectors.base import (
-    normalize_severity,
     chunk_list,
-    validate_events,
     log_dlq_event,
+    normalize_severity,
+    validate_events,
 )
 from community_ai_audit.connectors.retry import RetryConfig
+from community_ai_audit.core.interfaces import SIEMConnector
 
 log = logging.getLogger(__name__)
 
@@ -125,8 +125,8 @@ class ElasticConnector(SIEMConnector):
 
     def _send_bulk_inner(self, body: str, events: List[Dict], event_type: str) -> tuple[int, int]:
         """Execute a single bulk request with retry."""
-        import time
         import random
+        import time
 
         max_attempts = (
             self._retry_cfg.max_attempts if self._retry_cfg and self._retry_cfg.enabled else 1

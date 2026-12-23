@@ -9,24 +9,24 @@ Discovers adapters, connectors, and plugins from:
 
 from __future__ import annotations
 
-import os
-import sys
 import importlib
 import importlib.util
-import pkgutil
 import logging
+import os
+import pkgutil
+import sys
+from importlib.metadata import entry_points
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Type, TypeVar
-from importlib.metadata import entry_points
 
 from .interfaces import (
-    ModelAdapter,
-    SIEMConnector,
-    SecurityToolConnector,
-    ThreatIntelConnector,
-    ScannerPlugin,
     InterpreterPlugin,
+    ModelAdapter,
     ReporterPlugin,
+    ScannerPlugin,
+    SecurityToolConnector,
+    SIEMConnector,
+    ThreatIntelConnector,
 )
 
 log = logging.getLogger(__name__)

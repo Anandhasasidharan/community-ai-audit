@@ -4,10 +4,10 @@ import logging
 from typing import Any, Dict, List, Optional
 
 from .base import AgentScanner
-from .tool_abuse import ToolAbuseScanner
-from .memory_poisoning import MemoryPoisoningScanner
 from .goal_drift import GoalDriftScanner
+from .memory_poisoning import MemoryPoisoningScanner
 from .permission_escalation import PermissionEscalationScanner
+from .tool_abuse import ToolAbuseScanner
 from .unsafe_action import UnsafeActionScanner
 
 log = logging.getLogger(__name__)

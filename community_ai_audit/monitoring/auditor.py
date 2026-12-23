@@ -7,8 +7,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from community_ai_audit.plugins.agents import run_agent_scanners
 from community_ai_audit.core.agent_session import AgentAuditSession
+from community_ai_audit.plugins.agents import run_agent_scanners
 
 log = logging.getLogger(__name__)
 

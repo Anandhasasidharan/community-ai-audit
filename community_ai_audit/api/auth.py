@@ -5,10 +5,10 @@ Ceilings: no token refresh, no kid header, no RS256. Upgrade to passlib+PyJWT if
 any of those are needed.
 """
 
+import base64
 import hashlib
 import hmac
 import json
-import base64
 import os
 import time
 from typing import Any

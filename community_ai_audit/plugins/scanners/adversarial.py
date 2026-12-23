@@ -3,20 +3,20 @@ Adversarial vulnerability scanner.
 Evaluates robustness against FGSM/PGD for white-box torch models.
 """
 
-from typing import Any, Dict, Optional
 import logging
+from typing import Any, Dict, Optional
 
+from community_ai_audit.adapters.base import (
+    get_model_device,
+    is_text_model,
+    severity_from_threshold,
+)
 from community_ai_audit.core.interfaces import (
-    ScannerPlugin,
     Finding,
+    ModelAdapter,
+    ScannerPlugin,
     ScanResult,
     Severity,
-    ModelAdapter,
-)
-from community_ai_audit.adapters.base import (
-    is_text_model,
-    get_model_device,
-    severity_from_threshold,
 )
 
 log = logging.getLogger(__name__)

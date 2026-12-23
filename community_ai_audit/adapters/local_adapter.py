@@ -4,9 +4,9 @@ Supports PyTorch (.pt, .pth), SafeTensors (.safetensors), ONNX (.onnx),
 and directory-based model formats (HuggingFace local, FastAI, etc.).
 """
 
-from typing import Any, Dict, Optional
-from pathlib import Path
 import logging
+from pathlib import Path
+from typing import Any, Dict, Optional
 
 from community_ai_audit.core.interfaces import ModelAdapter, ModelType
 
@@ -95,8 +95,8 @@ class LocalAdapter(ModelAdapter):
 
     def _load_huggingface_local(self, path: Path, **kwargs) -> Any:
         _lazy_import("transformers")
-        from transformers import AutoModel, AutoProcessor
         import torch
+        from transformers import AutoModel, AutoProcessor
 
         dtype_str = self.config.get("torch_dtype", "auto")
         dtype = getattr(torch, dtype_str, torch.float32) if dtype_str != "auto" else "auto"

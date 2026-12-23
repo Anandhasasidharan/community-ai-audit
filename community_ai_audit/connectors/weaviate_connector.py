@@ -14,9 +14,9 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
-from community_ai_audit.core.interfaces import SIEMConnector
-from community_ai_audit.connectors.base import normalize_severity, log_dlq_event
+from community_ai_audit.connectors.base import log_dlq_event, normalize_severity
 from community_ai_audit.connectors.retry import RetryConfig
+from community_ai_audit.core.interfaces import SIEMConnector
 
 log = logging.getLogger(__name__)
 

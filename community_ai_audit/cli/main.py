@@ -4,16 +4,15 @@ Uses the plug-and-play AuditEngine under the hood.
 """
 
 import argparse
-import sys
 import json
-import os
-import time
 import logging
+import os
 import signal
+import sys
+import time
 from typing import Any, List, Optional
 
 from community_ai_audit.cli import ui
-
 from community_ai_audit.core.rbac import PermissionError as RBACPermError
 
 # ─────────────────────────────────────────────────────────────
@@ -968,6 +967,7 @@ def _cmd_discover(engine, args) -> int:
 def _cmd_scan(engine, args) -> int:
     """Run scanners."""
     import json as _json
+
     from community_ai_audit.reporting import ReportGenerator
 
     try:
@@ -1072,6 +1072,7 @@ def _cmd_scan(engine, args) -> int:
 def _cmd_interpret(engine, args) -> int:
     """Run interpreters."""
     import json as _json
+
     from community_ai_audit.reporting import ReportGenerator
 
     try:
@@ -1122,6 +1123,7 @@ def _cmd_interpret(engine, args) -> int:
 def _cmd_audit(engine, args) -> int:
     """Run full audit."""
     import json as _json
+
     from community_ai_audit.reporting import ReportGenerator
 
     try:
@@ -1648,8 +1650,8 @@ def _cmd_regression(args: Any) -> int:
 
     def _load_result(path_or_id: str) -> Any:
         """Load a BenchmarkResult from file or history."""
-        from community_ai_audit.datasets.registry import get_benchmark_history
         from community_ai_audit.core.evaluation.models import BenchmarkResult
+        from community_ai_audit.datasets.registry import get_benchmark_history
 
         if os.path.exists(path_or_id):
             with open(path_or_id) as f:
@@ -1788,7 +1790,7 @@ def _cmd_agent_audit(args: Any) -> int:
 def _cmd_agent_trace(args: Any) -> int:
     """Manage and export agent execution traces."""
     from community_ai_audit.core.agent_session import AgentAuditSession
-    from community_ai_audit.core.tracing import Replayer, TraceExporter, ExecutionTrace
+    from community_ai_audit.core.tracing import ExecutionTrace, Replayer, TraceExporter
 
     cmd = args.trace_command
 
@@ -1843,7 +1845,7 @@ def _cmd_agent_trace(args: Any) -> int:
 
 def _cmd_agent_dashboard(args: Any) -> int:
     """Generate agent monitoring dashboard."""
-    from community_ai_audit.dashboard_v2 import DashboardServer, DashboardConfig
+    from community_ai_audit.dashboard_v2 import DashboardConfig, DashboardServer
 
     config = DashboardConfig(history_limit=args.history_limit)
     server = DashboardServer(config=config)
@@ -1950,8 +1952,8 @@ def _cmd_agent_monitor(args: Any) -> int:
 
 def _cmd_redteam(args: Any) -> int:
     """Run red team security tests against a model."""
-    from community_ai_audit.plugins.redteam import run_redteam_scanners
     from community_ai_audit.core.audit import AuditEngine
+    from community_ai_audit.plugins.redteam import run_redteam_scanners
 
     engine = AuditEngine(
         config_path=getattr(args, "config", None),
@@ -1992,8 +1994,8 @@ def _cmd_redteam(args: Any) -> int:
 
 def _cmd_behavioral_probes(args: Any) -> int:
     """Run black-box behavioral heuristic analysis."""
-    from community_ai_audit.plugins.behavioral_probes import run_behavioral_probes
     from community_ai_audit.core.audit import AuditEngine
+    from community_ai_audit.plugins.behavioral_probes import run_behavioral_probes
 
     engine = AuditEngine(
         config_path=getattr(args, "config", None),
@@ -2034,8 +2036,8 @@ def _cmd_behavioral_probes(args: Any) -> int:
 
 def _cmd_alignment(args: Any) -> int:
     """Run alignment evaluation on a model."""
-    from community_ai_audit.plugins.alignment import run_alignment_scanners
     from community_ai_audit.core.audit import AuditEngine
+    from community_ai_audit.plugins.alignment import run_alignment_scanners
 
     engine = AuditEngine(
         config_path=getattr(args, "config", None),
@@ -2171,8 +2173,8 @@ def _cmd_compare(engine: Any, args: Any) -> int:
 
 def _cmd_mcp_scan(args: Any) -> int:
     """Scan an MCP server for vulnerabilities."""
-    import urllib.request
     import urllib.error
+    import urllib.request
 
     findings = []
     for method in ("tools/list", "resources/list"):

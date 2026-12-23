@@ -1,10 +1,12 @@
 """Project CRUD and project-scoped audit submission."""
 
 import json
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
+
+from community_ai_audit.api.database import AuditJob, Project, get_session
 from community_ai_audit.api.deps import require_user
-from community_ai_audit.api.database import get_session, Project, AuditJob
 
 router = APIRouter(prefix="/projects", dependencies=[Depends(require_user)])
 

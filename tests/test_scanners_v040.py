@@ -1,7 +1,7 @@
 """Unit tests for all 5 new v0.4.0 scanners."""
 
-import unittest
 import tempfile
+import unittest
 from pathlib import Path
 
 try:

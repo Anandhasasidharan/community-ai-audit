@@ -1,6 +1,7 @@
 """List available scanners."""
 
 from fastapi import APIRouter, Depends
+
 from community_ai_audit.api.deps import current_user
 
 router = APIRouter()
