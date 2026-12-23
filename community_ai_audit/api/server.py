@@ -8,6 +8,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
+from community_ai_audit import __version__
 from community_ai_audit.api.database import init_db
 from community_ai_audit.api.routes import (
     audit,
@@ -66,7 +67,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Community AI Audit API", version="0.6.1", lifespan=lifespan)
+app = FastAPI(title="Community AI Audit API", version=__version__, lifespan=lifespan)
 app.add_middleware(RateLimitMiddleware, max_reqs=60, window=60)
 app.add_middleware(UsageMiddleware)
 app.include_router(health.router)
