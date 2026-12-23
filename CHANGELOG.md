@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.2](https://github.com/Anandhasasidharan/community-ai-audit/compare/v0.9.1...v0.9.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **ci:** audit installed dependencies and pin security-patched Black ([7d47cd8](https://github.com/Anandhasasidharan/community-ai-audit/commit/7d47cd87d4e26f1eb51abbb7792a8884bb20cc83))
+* **ci:** stabilize lint policy and exercise optional test dependencies ([a2d6da1](https://github.com/Anandhasasidharan/community-ai-audit/commit/a2d6da1440907886b9f4e6a18b35b59d1747c76c))
+
+
+### Documentation
+
+* map project to OWASP Agentic Top 10 2026 ([3794f33](https://github.com/Anandhasasidharan/community-ai-audit/commit/3794f33c92c7a252291e8046a4d4b3de2b7dd56b))
+* update test counts to 592 across README and docs ([1e7e132](https://github.com/Anandhasasidharan/community-ai-audit/commit/1e7e132e746e920436450713f9a9d4aa9dc84b96))
+
 ## [0.9.1](https://github.com/Anandhasasidharan/community-ai-audit/compare/v0.9.0...v0.9.1) (2026-07-06)
 
 
